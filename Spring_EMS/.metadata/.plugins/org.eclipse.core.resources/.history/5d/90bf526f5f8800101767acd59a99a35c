@@ -1,0 +1,27 @@
+package ems.Main;
+
+import java.util.Scanner;
+
+public class MainClass {
+
+	public static void main(String[] args) {
+		Scanner s = new Scanner(System.in);
+		int menu = s.nextInt();
+		s.nextLine();
+		
+		while(true) {
+			switch(menu) {
+				case 1:
+					break;
+				case 2:
+					break;
+				case 3:
+					break;
+				case 0:
+					break;
+			}
+		}
+
+	}
+
+}

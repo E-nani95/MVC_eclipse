@@ -1,0 +1,64 @@
+package ems.Main;
+
+import java.util.Scanner;
+
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+
+import ems.Service.EmsService;
+import ems.Set.EmsSet;
+
+public class MainClass {
+
+	public static void main(String[] args) {
+		Scanner s = new Scanner(System.in);
+		ClassPathXmlApplicationContext ctx = new ClassPathXmlApplicationContext("applicationContext.xml");
+		EmsService emsService = ctx.getBean("emsService", EmsService.class);
+
+		
+		while(true) {
+			System.out.println("======EMS MENU======");
+			System.out.println("1. 등록 2. 삭제 3. 검색 0. 종료");
+			System.out.println("메뉴번호 선택: ");
+			
+			int menu = s.nextInt();
+			s.nextLine();
+			String sNo, sName, sGender, sMajor;
+			int sAge;
+			switch(menu) {
+				case 1:
+					System.out.println("학번: ");
+					sNo = s.nextLine();
+					System.out.println("성명: ");
+					sName = s.nextLine();
+					System.out.println("나이: ");
+					sAge = s.nextInt();
+					s.nextLine();
+					System.out.println("성별: ");
+					sGender = s.nextLine();
+					System.out.println("전공: ");
+					sMajor = s.nextLine();
+					emsService.insert(new EmsSet(sNo, sName, sAge, sGender, sMajor));
+					break;
+				case 2:
+					System.out.println("학번: ");
+					sNo = s.nextLine();
+					emsService.delete(new EmsSet(sNo));
+					break;
+				case 3:
+					System.out.println("학번: ");
+					sNo = s.nextLine();
+					EmsSet es =emsService.select(new EmsSet(sNo));
+					if(es != null) {
+						System.out.println(es.getsName()+" | "+es.getsName()+" | "+es.getsAge()+" | "+es.getsGender()+" | "+es.getsMajor());
+					}
+					break;
+				case 0:
+					s.close();
+					ctx.close();
+					break;
+			}
+		}
+
+	}
+
+}

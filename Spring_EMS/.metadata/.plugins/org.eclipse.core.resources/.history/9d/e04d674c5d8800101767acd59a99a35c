@@ -1,0 +1,33 @@
+package ems.Dao;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+import ems.Set.DBConnectionInfo;
+import ems.Set.Student;
+
+public class EmsDao {
+	private DBConnectionInfo dbInfo;
+
+	public EmsDao(DBConnectionInfo dbInfo) {
+		this.dbInfo = dbInfo;
+	}
+	
+	private Connection getConnection() throws SQLException {
+		return DriverManager.getConnection(dbInfo.getUrl(),dbInfo.getuId(),dbInfo.getuPw());
+	}
+	
+	public void insert() {
+		
+	}
+	public void delete() {
+		
+	}
+	
+	public Student select() {
+		return null;
+	}
+	
+	
+}

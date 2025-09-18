@@ -1,0 +1,41 @@
+package ems.Main;
+
+import java.util.Scanner;
+
+public class MainClass {
+
+	public static void main(String[] args) {
+		Scanner s = new Scanner(System.in);
+		System.out.println("======EMS MENU======");
+		System.out.println("1. 등록 2. 삭제 3. 검색 0. 종료");
+		System.out.println("메뉴번호 선택: ");
+		
+		int menu = s.nextInt();
+		s.nextLine();
+		
+		while(true) {
+			switch(menu) {
+				case 1:
+					System.out.println("학번: ");
+					String sNo = s.nextLine();
+					System.out.println("성명: ");
+					String sName = s.nextLine();
+					System.out.println("나이: ");
+					int sAge = s.nextInt();
+					System.out.println("성별: ");
+					String sGender = s.nextLine();
+					System.out.println("전공: ");
+					String sMajor = s.nextLine();
+					break;
+				case 2:
+					break;
+				case 3:
+					break;
+				case 0:
+					break;
+			}
+		}
+
+	}
+
+}
